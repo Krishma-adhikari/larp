@@ -316,7 +316,7 @@ export default {
   /* Auth & Settings Modals */
   'auth.title_login': 'Welcome Back',
   'auth.title_signup': 'Create Your Profile',
-  'auth.subtitle': 'Local preview mode saves your story separately from guest demo play on this device. Cloud sync with Supabase can be connected later.',
+  'auth.subtitle': 'Save your story and pick up where you left off.',
   'auth.name': 'Your Name',
   'auth.email': 'Email Address',
   'auth.password': 'Password',
@@ -324,7 +324,7 @@ export default {
   'auth.submit_signup': 'Create Profile',
   'auth.tab_login': 'Log In',
   'auth.tab_signup': 'Sign Up',
-  'auth.local_info': 'No backend server is connected yet. Profiles are stored safely in your browser only.',
+  'auth.local_info': 'Your profile and progress are saved in this browser on this device.',
 
   'settings.title': 'Settings',
   'settings.subtitle': 'Choose your language, music volume and accessibility options.',
