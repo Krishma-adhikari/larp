@@ -1,0 +1,277 @@
+/* ==========================================================================
+   FOUR DAYS — Animated Characters & Meera Didi Tutor Companion
+   ========================================================================== */
+
+.character-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.character-actor {
+  position: absolute;
+  bottom: 18%;
+  transform-origin: bottom center;
+  will-change: transform, left, opacity;
+  transition:
+    left 1.05s cubic-bezier(0.28, 0.88, 0.34, 1),
+    bottom 0.8s var(--ease-storybook),
+    transform 0.5s var(--ease-storybook),
+    opacity 0.5s ease;
+}
+
+.character-actor.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.character-actor.facing-left .char-flip {
+  transform: scaleX(-1);
+}
+
+.char-flip {
+  transition: transform 0.32s var(--ease-storybook);
+  transform-origin: center bottom;
+}
+
+.char-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 66%;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(24, 18, 34, 0.42) 0%, rgba(24, 18, 34, 0) 74%);
+  pointer-events: none;
+}
+
+/* Scene-adaptive ambient light harmony */
+.character-actor[data-lighting="morning"] svg {
+  filter: drop-shadow(0 8px 18px rgba(42, 26, 20, 0.22)) brightness(1.03) saturate(1.03);
+}
+
+.character-actor[data-lighting="day"] svg {
+  filter: drop-shadow(0 10px 20px rgba(24, 22, 34, 0.24));
+}
+
+.character-actor[data-lighting="cool"] svg {
+  filter: drop-shadow(0 10px 22px rgba(10, 18, 28, 0.34)) brightness(0.9) saturate(0.86) hue-rotate(-5deg);
+}
+
+.character-actor[data-lighting="dusk"] svg {
+  filter: drop-shadow(0 10px 26px rgba(16, 12, 30, 0.42)) brightness(0.94) sepia(0.14) saturate(1.06);
+}
+
+/* Organic idle, breathing, blinking, hair sway, walking bob */
+@keyframes charBreathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.012); }
+}
+
+@keyframes charWalkBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(1.3deg); }
+  75% { transform: translateY(-6px) rotate(-1.3deg); }
+}
+
+@keyframes charHairSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+@keyframes charBlink {
+  0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+  48%, 98% { transform: scaleY(0.1); }
+}
+
+@keyframes charTalkLip {
+  0%, 100% { transform: scaleY(0.75); }
+  50% { transform: scaleY(1.35); }
+}
+
+@keyframes tutorSlideIn {
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.char-breathe {
+  transform-origin: center bottom;
+  animation: charBreathe 4.4s ease-in-out infinite;
+}
+
+.character-actor.walking .char-breathe {
+  animation: charWalkBob 0.56s ease-in-out infinite;
+}
+
+.char-hair-sway {
+  transform-origin: top center;
+  animation: charHairSway 5.2s ease-in-out infinite;
+}
+
+.char-eye-lid {
+  transform-origin: center;
+  animation: charBlink 6.4s ease-in-out infinite;
+}
+
+.char-speaking-mouth {
+  transform-origin: center;
+  animation: charTalkLip 0.28s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Meera Didi — Distinct Older-Sister Tutor Companion
+   ========================================================================== */
+.tutor-anchor {
+  position: fixed;
+  right: clamp(12px, 2.2vw, 30px);
+  bottom: clamp(168px, 25vh, 224px);
+  z-index: 36;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  animation: tutorSlideIn 0.55s var(--ease-storybook) both;
+}
+
+.tutor-bubble {
+  pointer-events: auto;
+  max-width: min(310px, calc(100vw - 110px));
+  padding: 13px 16px;
+  border-radius: 18px 18px 4px 18px;
+  background: rgba(255, 251, 244, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(47, 108, 115, 0.3);
+  color: var(--ink-900);
+  box-shadow: 0 14px 36px rgba(18, 22, 34, 0.28);
+  animation: fadeInUp 0.35s var(--ease-storybook) both;
+}
+
+.tutor-bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.tutor-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.tutor-close-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-500);
+  background: rgba(47, 108, 115, 0.08);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tutor-close-btn:hover {
+  background: rgba(47, 108, 115, 0.2);
+  color: var(--ink-900);
+}
+
+.tutor-bubble-text {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--ink-800);
+}
+
+.tutor-bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.tutor-action-chip {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(47, 108, 115, 0.11);
+  color: var(--teal-deep);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tutor-action-chip:hover {
+  background: var(--teal-deep);
+  color: #fff;
+}
+
+.tutor-portrait-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #f3cd85 0%, #57a1a4 100%);
+  box-shadow: 0 10px 26px rgba(18, 22, 34, 0.34);
+  transition: transform 0.25s var(--ease-storybook), box-shadow 0.25s ease;
+}
+
+.tutor-portrait-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: var(--shadow-glow-warm), 0 14px 32px rgba(18, 22, 34, 0.4);
+}
+
+.tutor-portrait-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e7f2ef 0%, #f9ebd6 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tutor-status-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  border: 2px solid #fffaf2;
+  animation: pulseRing 2.5s ease-out infinite;
+}
+
+@media (max-width: 720px) {
+  .character-actor {
+    bottom: 24%;
+    transform: scale(0.76);
+  }
+
+  .tutor-anchor {
+    right: 10px;
+    top: 98px;
+    bottom: auto;
+    align-items: flex-end;
+  }
+
+  .tutor-portrait-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .tutor-bubble {
+    border-radius: 14px;
+    max-width: min(270px, calc(100vw - 26px));
+  }
+}

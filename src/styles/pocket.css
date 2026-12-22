@@ -1,0 +1,136 @@
+/* Each SVG feature pivots around its own bounds, independent of stage travel. */
+.char-hair-sway,.char-eye-lid,.char-speaking-mouth,.strideA,.strideB {transform-box:fill-box}
+.char-speaking-mouth {animation:syllable .46s ease-in-out infinite}
+@keyframes syllable {0%,48%,100%{transform:scaleY(.18)} 22%{transform:scaleY(1.08)} 70%{transform:scaleY(.8)}}
+.character-actor {transition:none; transform:translateX(-50%)}
+.character-actor .char-flip svg{display:block;width:100%;height:auto}
+.tutor-anchor:has(.tutor-bubble){max-height:45vh}
+.tutor-bubble{overflow:auto}
+.char-flip svg {transition:rotate .38s ease;transform-origin:50% 95%}
+.char-flip svg.listening {rotate:1.8deg}
+.walking :is(.strideA,.strideB){animation:stride calc(2 * var(--step-time)) ease-in-out infinite}
+.walking .strideB{animation-delay:calc(-1 * var(--step-time))}
+@keyframes stride {
+  0%,50%,100%{transform:translate(0,0)}
+  25%{transform:translate(-9px,0)}
+  75%{transform:translate(9px,-5px)}
+}
+.character-actor.walking .char-breathe{animation:softStep var(--step-time) ease-in-out infinite}
+@keyframes softStep {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-2.5px)}
+}
+.facing-left.walking :is(.strideA,.strideB){animation-direction:reverse}
+.game-hud .resource-change-card {position:absolute;top:calc(100% + 85px);pointer-events:none}
+.game-hud .hud-left-cluster {pointer-events:none}
+.pocket,.discovery {position:fixed;z-index:41;left:clamp(12px,2vw,28px);top:145px;font-size:.8rem;font-weight:800;color:#fff3dd}
+.trail,.tools,.tools button,.satchel header,.playRow,.palette,.shelf,.trade,.reward {display:flex;align-items:center;justify-content:center;gap:6px}
+.trail,.tools button,.discovery {border-radius:20px;background:#302638ed;padding:7px 11px;box-shadow:0 4px 14px #29152433;border:1px solid #f5d09c55}
+.trail {width:fit-content}
+.trail span{border-left:1px solid #fff5;padding-left:9px;color:#ffda96}
+.trail meter{width:52px;accent-color:teal}
+.tools {margin-top:5px;justify-content:start}
+.tools button {color:inherit;min-height:36px;transition:translate .2s}
+.tools button:hover,.satchel button:hover:not(:disabled){translate:0 -2px;box-shadow:0 4px 14px #32182742}
+.discovery {top:36%;left:50%;transform:translateX(-50%);animation:pop .35s;pointer-events:none}
+.satchel {margin:auto;position:fixed;inset:0;width:min(550px,96vw);max-height:94dvh;overflow:auto;border:2px solid #ce985b;border-radius:26px;padding:clamp(12px,2vw,24px);text-align:center;color:#392737;background:radial-gradient(ellipse at top,#fffdf6,#fae5c7);box-shadow:0 22px 90px #21102080;animation:pop .28s}
+.satchel::backdrop{background:#221a32a8;backdrop-filter:blur(5px)}
+.satchel header{justify-content:space-between;border-bottom:1px solid #bc915f66;margin-bottom:12px;padding-bottom:8px}
+.satchel h2,.satchel h3{font-family:var(--font-display)}
+.satchel p,.balance,.reward{margin:14px auto;line-height:1.45}
+.satchel button{background:#fff9ea;color:#3c2938;border-radius:15px;border:1px solid #c99f7177;padding:9px 12px;min-height:40px;font-weight:800;font-size:.88rem;margin:2px;transition:background .2s,translate .2s}
+.satchel button:disabled{opacity:.55;cursor:default}
+.satchel button[aria-pressed=true],.satchel footer button{background:#286467;color:white;outline:2px solid #286467;outline-offset:1px}
+.satchel footer{margin-top:14px}
+.satchel .honey,.tools .honey{background:#ffcb76;color:#42283a}
+.satchel.shop header{background:linear-gradient(#34243550,#34243599),url(/assets/scenes/local-shop.jpg) center 47%/cover;color:white;border-radius:14px;padding:14px;min-height:100px}
+.shelf,.trade,.playRow{flex-wrap:wrap}
+.shelf button,.playRow button{flex:1;min-width:76px;padding:10px 4px;font-size:.8rem}
+.satchel big,.shelf small{display:block;font-size:2rem}
+.shelf small{font-size:.9rem}
+.trade{margin:15px auto}
+.balance,.reward {font-weight:800;color:#20575a;animation:pop .4s}
+.smile{width:58px;height:55px;border-radius:50%;background:#f5c88c;overflow:hidden}
+.smile svg{width:100%;height:auto}
+@keyframes pop{from{opacity:0;scale:.9}70%{scale:1.03}to{opacity:1;scale:1}}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:auto;width:min(100%,50vh)}
+.deck button{aspect-ratio:1/1.08;perspective:600px;background:none;padding:0;border:none;margin:0}
+.deck button:disabled{opacity:1}
+.deck span,.deck b{display:grid;place-items:center;width:100%;height:100%;border-radius:14px}
+.deck span{position:relative;transform-style:preserve-3d;transition:transform .36s}
+.deck b{position:absolute;backface-visibility:hidden;background:repeating-linear-gradient(45deg,#335f62,#335f62 8px,#37686b 8px,#37686b 10px);color:#ffd58d;font-size:clamp(22px,5vh,38px);border:3px double #efd19e}
+.deck .turned,.deck b+b{transform:rotateY(180deg)}
+.deck b+b{background:#fff9eb}
+.paired b+b{background:#c5ead7;animation:pop .3s}
+.palette button{min-width:34px;padding:4px;font-size:20px}
+.mandala{width:min(78vw,38vh,330px);aspect-ratio:1;margin:14px auto;position:relative;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(#462439,#462439 9%,#7e4852 9.5%,#462439 10%);color:#ffc872;box-shadow:0 0 0 4px #f8ca79,0 0 0 6px #a55343}
+.mandala div{position:absolute;inset:0;pointer-events:none}
+.mandala :is(button,span){position:absolute;pointer-events:auto;transform:translate(-50%,-50%);background:none;margin:0;border:none;color:#e7bf99;min-height:0;padding:0;width:10%;line-height:1;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(14px,2.7vh,23px)}
+.mandala button:hover{background:#ffffff30}
+.garden{height:min(44vh,390px);position:relative;overflow:hidden;touch-action:none;border-radius:18px;background:linear-gradient(#173b4477,#153936aa),url(/assets/scenes/school-courtyard.jpg) center/cover}
+.garden>*{position:absolute;transform:translate(-50%,-50%);font-size:30px;pointer-events:none;filter:drop-shadow(0 2px 3px #201327)}
+.garden strong{top:87%;font-size:clamp(38px,10vw,56px);width:21%;background:#ffdf9866;border-bottom:4px solid #ffd776;border-radius:50%}
+.dialogue-stage .choice-list{max-height:32dvh;overflow-y:auto}
+@media(max-width:850px){
+ .game-hud{display:block;top:7px;left:7px;right:7px}
+ .hud-right-cluster{position:absolute;right:0;top:0;gap:3px}
+ .hud-btn-label,.hud-time,.hud-four-days{display:none}
+ .hud-chapter-pill{max-width:calc(100vw - 166px);gap:4px;padding:6px}
+ .hud-location-name,.hud-day-tag{font-size:.68rem}
+ .hud-location-name{white-space:nowrap;overflow:hidden}
+ .hud-left-cluster{gap:4px}
+ .hud-resources{flex-wrap:nowrap}
+ .res-badge{padding:4px;min-width:0}
+ .res-label{font-size:.54rem}
+ .pocket{top:102px;left:7px;font-size:.69rem;width:calc(100% - 14px)}
+ .tools{gap:3px;flex-wrap:wrap}
+ .tools button{padding:5px;gap:3px;font-size:.68rem}
+ .trail{padding:5px;gap:4px}
+ .trail meter{width:32px}
+ .tutor-anchor{top:190px;bottom:auto}
+ .dialogue-stage{max-height:51dvh;overflow-y:auto;pointer-events:auto}
+ .dialogue-stage .choice-list{flex-shrink:0;max-height:24dvh}
+ .dialogue-stage .dialogue-box{flex-shrink:0}
+ .character-actor{bottom:29%;max-width:29vw}
+ .hotspot-pin{width:44px;height:44px;padding:0;justify-content:center;touch-action:manipulation}
+ .hotspot-label{display:none}
+}
+@media(max-height:560px){
+ .pocket{top:5px;left:auto;right:8px;width:auto;transform:scale(.85);transform-origin:right top}
+ .game-hud .hud-right-cluster{position:fixed;top:85px;right:8px}
+ .game-hud .hud-chapter-pill{max-width:34vw}
+ .dialogue-stage{max-height:48dvh;overflow:auto;pointer-events:auto}
+ .dialogue-stage>*{flex-shrink:0}
+ .character-actor{max-width:22vh}
+ .tutor-anchor{top:130px;bottom:auto}
+}
+
+/* Left-hand action rail and first visit walkthrough */
+.tools,.guide-list{display:flex;flex-direction:column;align-items:stretch;width:fit-content;gap:6px}
+.tools button,.guide-list button{justify-content:flex-start;display:flex;align-items:center;gap:7px}
+.pocket{pointer-events:none}
+.tools button{pointer-events:auto}
+.guide-grid{display:grid;grid-template-columns:max-content 1fr;gap:16px;align-items:center}
+.guide-grid section{color:#245658;animation:pop .4s ease-out;min-height:200px;display:grid;place-items:center;align-content:center}
+.guide-grid p{color:#3e2b36;margin:8px auto}
+.guide-list button{margin:0;padding:10px 8px}
+.guide-list button[aria-pressed=true]{animation:pop .4s}
+.guide-clock{height:4px;background:#ca714c;transform-origin:left;border-radius:6px;width:100%;animation:guideTime 6.2s linear both;margin-top:6px}
+@keyframes guideTime{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.satchel.guide footer{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.satchel.guide footer button{display:flex;align-items:center;gap:4px}
+@media(max-width:850px){
+ .tools{gap:4px}
+ .tools button{padding:6px 8px;min-height:33px}
+ .guide-grid{gap:10px;font-size:.88rem}
+ .guide-list button{font-size:.74rem;padding:7px 6px;max-width:34vw}
+ .tutor-anchor{top:182px}
+ .tutor-bubble{max-width:calc(100vw - 148px)}
+}
+@media(max-height:560px){
+ .pocket{left:7px;right:auto;top:95px;transform-origin:top left;scale:.91}
+ .tools{gap:2px}
+ .tools button{min-height:30px;padding:4px 8px}
+ .trail{display:none}
+ .dialogue-stage{left:auto;right:8px;transform:none;width:calc(100vw - 148px)}
+}

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   FOUR DAYS — Design System Tokens
+   Warm gouache-storybook indie narrative palette inspired by sunlit Indian
+   courtyards, terracotta corridors, teal shutters, and twilight lanterns.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --ink-950: #1b1726;
+  --ink-900: #262033;
+  --ink-800: #352d45;
+  --ink-700: #4c415e;
+  --ink-500: #726685;
+  --paper-50: #fffaf2;
+  --paper-100: #fbf1e1;
+  --paper-200: #f3e2c7;
+  --paper-300: #e5cba5;
+
+  /* Story Accents */
+  --terracotta: #d46d51;
+  --terracotta-deep: #b54f38;
+  --coral: #e88b72;
+  --marigold: #ebaa42;
+  --marigold-soft: #f5cd7f;
+  --teal-sky: #6fb2b6;
+  --teal-deep: #2f6c73;
+  --teal-mist: #d9eeed;
+  --sage: #6f9574;
+  --indigo-dusk: #343659;
+  --rose-warm: #c96f7b;
+
+  /* Resource Semantics */
+  --res-money: #e6a93f;
+  --res-comfort: #59a88d;
+  --res-privacy: #7b82c4;
+  --res-attendance: #d97156;
+
+  /* Glass & Parchment Surfaces */
+  --surface-glass: rgba(34, 28, 46, 0.72);
+  --surface-glass-strong: rgba(29, 23, 41, 0.88);
+  --surface-parchment: rgba(255, 249, 238, 0.94);
+  --surface-parchment-soft: rgba(253, 243, 226, 0.88);
+  --border-warm: rgba(255, 230, 194, 0.24);
+  --border-parchment: rgba(94, 68, 48, 0.18);
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+  --font-body: 'Nunito', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-scale: 1;
+
+  /* Shadows & Radii */
+  --shadow-soft: 0 12px 34px rgba(24, 18, 34, 0.22);
+  --shadow-float: 0 18px 48px rgba(18, 12, 28, 0.34);
+  --shadow-glow-warm: 0 0 28px rgba(245, 205, 127, 0.45);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --ease-storybook: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* High contrast accessibility mode */
+[data-contrast="high"] {
+  --surface-glass: rgba(14, 11, 20, 0.94);
+  --surface-glass-strong: rgba(10, 8, 15, 0.98);
+  --surface-parchment: #fffdf8;
+  --border-warm: rgba(255, 234, 186, 0.72);
+  --border-parchment: rgba(27, 23, 38, 0.6);
+  --ink-700: #2b233a;
+  --ink-500: #3d3450;
+}
+
+[data-lang="hi"],
+[data-lang="ne"] {
+  --font-display: 'Noto Sans Devanagari', 'Fraunces', sans-serif;
+  --font-body: 'Noto Sans Devanagari', 'Nunito', sans-serif;
+}

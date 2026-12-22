@@ -1,0 +1,66 @@
+/* Keep the character and bubble on the same baseline as the viewport changes. */
+.game-shell {
+  --feet:14vh;
+  --yukta-size:clamp(168px,19vw,280px);
+  --companion-size:clamp(160px,18.5vw,270px);
+  --actor-limit:24vh;
+}
+.game-shell .character-actor {
+  bottom:var(--feet);
+  max-width:var(--actor-limit);
+}
+.conversation {
+  --space-left:175px;
+  --space-right:110px;
+  --bubble-width:min(370px,calc(100vw - var(--space-left) - var(--space-right)));
+  --start:clamp(var(--space-left),calc(var(--anchor) - var(--bubble-width) / 2),calc(100vw - var(--space-right) - var(--bubble-width)));
+  position:absolute;
+  z-index:37;
+  width:var(--bubble-width);
+  left:var(--start);
+  bottom:calc(var(--feet) + min(var(--sprite),var(--actor-limit)) * 2.1 + 6px);
+  pointer-events:none;
+}
+.conversation .dialogue-box {
+  pointer-events:auto;
+  border-radius:21px;
+  padding:11px 16px 14px;
+  background:#fff9ee;
+  animation:none;
+}
+.by-actor .dialogue-box::after {
+  content:'';
+  position:absolute;
+  left:clamp(14px,calc(var(--anchor) - var(--start) - 13px),calc(100% - 40px));
+  top:calc(100% - 1px);
+  width:26px;
+  height:19px;
+  background:#fff9ee;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.conversation .dialogue-text {
+  min-height:0;
+  max-height:max(56px,calc(35vh - 202px));
+  line-height:1.42;
+  animation:fadeIn .22s ease-out;
+  overscroll-behavior:contain;
+}
+.conversation .dialogue-continue-btn {padding:6px 12px;min-height:34px}
+.conversation.by-mentor {bottom:55vh}
+.mentor-face {width:42px;height:42px;border-radius:50%;background:#dce9df}
+@media(max-width:850px) {
+  .game-shell {--feet:23vh;--actor-limit:min(37vw,17.5vh)}
+  .conversation {--space-left:57px;--space-right:9px}
+  .conversation .dialogue-box {padding:9px 12px 11px}
+  .conversation .dialogue-text {font-size:.9rem;max-height:max(54px,calc(39vh - 202px))}
+  .game-shell:has(.conversation) .tools button {font-size:0;gap:0;width:41px;justify-content:center}
+  .game-shell:has(.conversation) .tutor-anchor {top:auto;bottom:31vh;z-index:38}
+  .game-shell:has(.conversation) .tutor-bubble {max-height:30vh}
+}
+@media(max-height:600px) {
+  .game-shell {--feet:14vh;--actor-limit:20vh}
+  .conversation,.conversation.by-mentor {bottom:56vh;--space-left:140px;--space-right:8px}
+  .conversation .dialogue-text {font-size:.84rem;max-height:max(38px,calc(44vh - 160px))}
+  .conversation .dialogue-header {margin-bottom:2px}
+  .conversation .dialogue-box {padding:6px 10px}
+}
